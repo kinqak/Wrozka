@@ -13,7 +13,7 @@
         radial-gradient(ellipse at 50% -10%, #2c4478, #111a35 45%, #080d1c 80%);
 }
 
-.stMainBlockContainer { max-width: 980px; padding-top: 3rem; }
+.stMainBlockContainer { max-width: 980px; padding-top: 5.5rem; }
 
 /* crescent: only the inner shadow of a round, empty element is visible */
 .moon {
