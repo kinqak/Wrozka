@@ -1,0 +1,24 @@
+# too big or generated
+.venv/
+__pycache__/
+data/
+.DS_Store
+
+# private photos of hands (every photo in the main folder)
+/*.jpg
+/*.jpeg
+/*.png
+/*.heic
+/*.HEIC
+/*.JPG
+results/fortunes/
+
+# from the trainings we keep only the best models and the results
+results/proba/
+results/*/*
+!results/*/weights/
+results/*/weights/*
+!results/*/weights/best.pt
+!results/*/results.csv
+!results/*/done.txt
+!results/comparison/*

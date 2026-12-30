@@ -1,0 +1,754 @@
+{
+  "source": "Cheiro, Palmistry for All (1916), Project Gutenberg eBook #20480, https://www.gutenberg.org/ebooks/20480",
+  "notes": {
+    "basis": "book = meaning taken directly from the book; inference = our extension of a rule from the book",
+    "fortunes": "our own texts (in Polish) based on the meaning field"
+  },
+  "entries": [
+    {
+      "line": "heart",
+      "feature": "start",
+      "value": "jupiter_edge",
+      "meaning": "Ślepy entuzjasta w miłości, idealizuje ukochaną osobę i cierpi z tego powodu.",
+      "pages": "67-68",
+      "basis": "book",
+      "fortunes": [
+        "Kochasz na oślep, złotko. Stawiasz ukochaną osobę na ołtarzu, a potem płaczesz, gdy z niego spada.",
+        "Twoje serce widzi anioła tam, gdzie stoi zwykły człowiek. Zaboli, nim to zrozumiesz.",
+        "Widzę miłość wielką jak pożar... i popiół po niej. Patrz uważniej, komu oddajesz serce."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "start",
+      "value": "jupiter_center",
+      "meaning": "Stałość, wysokie ideały i honor, mało romansów, miłość na całe życie.",
+      "pages": "68-69",
+      "basis": "book",
+      "fortunes": [
+        "Pokochasz raz, a dobrze. Taka linia nie zna drugich miejsc.",
+        "Niewiele osób zdobędzie Twoje serce, ale ta właściwa zostanie w nim na zawsze.",
+        "Honor i wierność, oto co tu czytam. Czeka Cię miłość do ostatniego tchu."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "start",
+      "value": "between_fingers",
+      "meaning": "Spokojna, bardzo głęboka natura; mało okazuje uczucia, ale jest zdolna do poświęceń.",
+      "pages": "69",
+      "basis": "book",
+      "fortunes": [
+        "Mało mówisz o uczuciach, a oddasz za bliskich wszystko. Ktoś wkrótce to dostrzeże.",
+        "Cicha woda, głęboka woda. Twoja miłość nie krzyczy, ale przetrwa każdą burzę.",
+        "Nie szukasz bóstwa, tylko człowieka. I właśnie dlatego go znajdziesz."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "start",
+      "value": "saturn",
+      "meaning": "Egoizm w uczuciach, rezerwa i upór w zdobywaniu, a po zdobyciu mało czułości.",
+      "pages": "69-70",
+      "basis": "book",
+      "fortunes": [
+        "Zdobędziesz, kogo zechcesz. Tylko czy potem jeszcze będziesz chcieć?",
+        "Oj, chłodem powiało od tej linii. Bierzesz miłość jak twierdzę, a potem zostawiasz ją pustą.",
+        "Cudzych błędów nie wybaczasz, a swoich nie zauważasz. Ktoś Ci to wkrótce powie prosto w oczy."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "start",
+      "value": "forked",
+      "meaning": "Zrównoważone, szczęśliwe usposobienie i zapowiedź wielkiego szczęścia w miłości.",
+      "pages": "71",
+      "basis": "book",
+      "fortunes": [
+        "Rozwidlona linia serca! Rzadki skarb. Miłość będzie Ci sprzyjać.",
+        "Dwie gałązki, jedno szczęście. W uczuciach los trzyma Twoją stronę.",
+        "Uśmiechnij się, bo wielkie szczęście w miłości masz zapisane w dłoni."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "start",
+      "value": "drooping",
+      "meaning": "Fatum w miłości i przyjaźni: uczucia źle ulokowane lub nieodwzajemnione, mimo dobrego serca.",
+      "pages": "70",
+      "basis": "book",
+      "fortunes": [
+        "Dobre masz serce, tylko adresy mylisz. Oddajesz je tym, którzy nie odpiszą.",
+        "Widzę zawód, i to od kogoś, komu ufasz. Nie każdy uśmiech jest szczery.",
+        "Ciąży nad Tobą stare fatum: kochasz tych, którzy patrzą w inną stronę."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "length",
+      "value": "short",
+      "meaning": "Im krótsza linia, tym słabiej ujawniają się wyższe uczucia.",
+      "pages": "70",
+      "basis": "book",
+      "fortunes": [
+        "Krótka ta linia... Uczucia trzymasz pod kluczem, a klucz gdzieś zginął.",
+        "Romantyczne wiersze to nie Twój świat. Ktoś będzie długo czekać na czułe słowo.",
+        "Serce bije, ale szeptem. Trudno będzie je usłyszeć."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "length",
+      "value": "very_long",
+      "meaning": "Nadmiernie długa linia: straszliwa skłonność do zazdrości.",
+      "pages": "70",
+      "basis": "book",
+      "fortunes": [
+        "Zazdrość! Widzę ją przez całą dłoń. Zanim sprawdzisz cudzy telefon, policz do stu.",
+        "Linia bez końca, jak Twoje podejrzenia. Zazdrość będzie Twoim największym wrogiem.",
+        "Kochasz mocno, za mocno. Kto wejdzie między Was, ten pożałuje."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "continuity",
+      "value": "chained",
+      "meaning": "Flirty i niestałość, rzadko trwałe uczucie.",
+      "pages": "70",
+      "basis": "book",
+      "fortunes": [
+        "Ogniwko za ogniwkiem, flirt za flirtem. Które imię dziś szepcze Twoje serce?",
+        "Oj, motylku! Z kwiatka na kwiatek, a żaden na dłużej.",
+        "Widzę wiele spojrzeń i wiele wiadomości o północy, ale mało obietnic."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "continuity",
+      "value": "broken",
+      "meaning": "Pewny znak wielkiej tragedii uczuciowej, z której trudno się podnieść.",
+      "pages": "72",
+      "basis": "book",
+      "fortunes": [
+        "Tu linia pęka... i serce pęknie razem z nią. Wielka strata w miłości jest Ci pisana.",
+        "Ciemno się robi. Ktoś ukochany odejdzie, a jego miejsce długo pozostanie puste.",
+        "Przerwana linia serca. Stare wróżki milkną, gdy ją widzą. Trzymaj mocno tych, których kochasz."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "position",
+      "value": "low",
+      "meaning": "Linia tuż przy linii głowy: serce zawsze wtrąca się w sprawy rozumu.",
+      "pages": "71",
+      "basis": "book",
+      "fortunes": [
+        "Rozum mówi jedno, serce drugie i to serce zawsze wygrywa.",
+        "W najważniejszej decyzji serce chwyci za ster. Oby znało drogę.",
+        "Rozsądek przegra u Ciebie z jednym spojrzeniem. I to niedługo."
+      ]
+    },
+    {
+      "line": "heart",
+      "feature": "presence",
+      "value": "absent",
+      "meaning": "Natura chłodna i nieemocjonalna.",
+      "pages": "72",
+      "basis": "book",
+      "fortunes": [
+        "Szukam linii serca... i nie znajduję. Lód, czysty lód.",
+        "Nie ma tu linii serca. Niejedna osoba będzie próbować Cię rozgrzać i odejdzie z odmrożeniami.",
+        "Serce schowane tak głęboko, że nawet ja go nie widzę."
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "start",
+      "value": "inside_life_line",
+      "meaning": "Nadwrażliwość, ostrożność i drażliwość; skłonność do kłótni o drobiazgi.",
+      "pages": "14-15",
+      "basis": "book",
+      "fortunes": [
+        "Jedno krzywe spojrzenie i obraza na tydzień. Szykuje się kłótnia o drobiazg.",
+        "Iskra pod skórą! Wybuchniesz o głupstwo, a potem będzie Ci wstyd.",
+        "Bierzesz wszystko do siebie, złotko. Nie każdy szept jest o Tobie."
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "start",
+      "value": "joined_with_life_line",
+      "meaning": "Wrażliwość, ostrożność i brak wiary w siebie; niedocenianie własnych talentów.",
+      "pages": "16",
+      "basis": "book",
+      "fortunes": [
+        "Masz talent, o którym boisz się mówić. Los zapyta o niego jeszcze w tym roku.",
+        "Trzymasz siebie na krótkiej smyczy. Puść ją, a zdziwisz się, jak daleko zajdziesz.",
+        "Stoisz przed otwartymi drzwiami i pytasz, czy wolno wejść. Wolno!"
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "start",
+      "value": "slightly_separated",
+      "meaning": "Niezależność myślenia, szybki osąd i odwaga; potrzebny jest życiowy cel.",
+      "pages": "19-21",
+      "basis": "book",
+      "fortunes": [
+        "Myślisz szybciej, niż inni mówią. Znajdź tylko cel, bo bez niego dryfujesz jak łódź.",
+        "Odwaga i bystry umysł. Decyzja podjęta w jednej chwili przyniesie Ci zwycięstwo.",
+        "Nikt nie będzie myśleć za Ciebie. Świat jeszcze o Tobie usłyszy."
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "start",
+      "value": "widely_separated",
+      "meaning": "Zbyt mało ostrożności, impulsywność, ciągła zmiana planów i pragnienie rozgłosu.",
+      "pages": "21-22",
+      "basis": "book",
+      "fortunes": [
+        "Najpierw skok, potem pytanie, czy jest woda. Tym razem sprawdź.",
+        "Nowy plan co tydzień! Trzy porzucisz, zanim księżyc się odmieni.",
+        "Lubisz światła sceny. Będzie sława, choć niekoniecznie taka, jakiej chcesz."
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "slope",
+      "value": "straight",
+      "meaning": "Im prostsza linia, tym większa determinacja i niezawodność w realizacji postanowień.",
+      "pages": "17",
+      "basis": "book",
+      "fortunes": [
+        "Prosta jak strzała. Co postanowisz, to się stanie.",
+        "Upór masz z żelaza. Mur, przed którym stoisz, pęknie pierwszy.",
+        "Twardo stąpasz po ziemi. Kto stawia przeciwko Tobie, ten przegra zakład."
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "slope",
+      "value": "gently_sloping",
+      "meaning": "Wyobraźnia pod kontrolą, używana wtedy, gdy jest potrzebna.",
+      "pages": "18",
+      "basis": "book",
+      "fortunes": [
+        "Wyobraźnia służy Ci jak wierny kot: przychodzi, gdy ją zawołasz.",
+        "Pomysł, który przyjdzie nocą, okaże się wart złota. Zapisz go.",
+        "Tworzysz światy, ale wiesz, gdzie jest wyjście. Rzadki to dar."
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "slope",
+      "value": "steeply_sloping",
+      "meaning": "Niewolnik wyobraźni: dziwactwa, działanie pod wpływem nastroju, skłonność do melancholii.",
+      "pages": "18-19",
+      "basis": "book",
+      "fortunes": [
+        "Wyobraźnia prowadzi Cię za rękę, i to nie zawsze tam, gdzie jasno.",
+        "Żyjesz nastrojem chwili. Dziś taniec, jutro mgła i melancholia.",
+        "Dziwne sny, dziwne ścieżki. Połowa Twoich trosk istnieje tylko w Twojej głowie."
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "end",
+      "value": "forked",
+      "meaning": "Wahanie między praktycznością a wyobraźnią; najlepiej iść za pierwszym impulsem.",
+      "pages": "17-18",
+      "basis": "book",
+      "fortunes": [
+        "Dwie drogi, dwa głosy. Posłuchaj tego, który odezwał się pierwszy.",
+        "Wahasz się jak wahadło. Pierwsza myśl będzie tą właściwą.",
+        "Staniesz na rozdrożu. Nie licz za i przeciw, idź za przeczuciem."
+      ]
+    },
+    {
+      "line": "head",
+      "feature": "continuity",
+      "value": "chained",
+      "meaning": "Osłabienie umysłu ze zmęczenia i złego zdrowia; trudność w ciągłym wysiłku.",
+      "pages": "23",
+      "basis": "book",
+      "fortunes": [
+        "Myśli plączą się jak łańcuszek w szkatułce. Odpocznij, nim się zerwie.",
+        "Zaczynasz i porzucasz, zaczynasz i porzucasz. Zmęczony umysł prosi o sen.",
+        "Mgła w głowie, złotko. Nie podpisuj niczego ważnego przed południem."
+      ]
+    },
+    {
+      "line": "head_and_heart",
+      "feature": "presence",
+      "value": "single_line",
+      "meaning": "Skrajne skupienie, upór i brak strachu; ślepe pędzenie ku niebezpieczeństwu, wypadki i często gwałtowna śmierć.",
+      "pages": "71",
+      "basis": "book",
+      "death": true,
+      "fortunes": [
+        "Jedna linia przez całą dłoń! Serce i rozum to u Ciebie jedno. Nie znasz strachu, a on zna Ciebie. Pędzisz tam, gdzie czeka gwałtowny koniec.",
+        "Kochasz całym sercem i walczysz całą duszą. Stare księgi mówią o takiej dłoni: wypadki, rany i nagła śmierć. Zwolnij.",
+        "Rzadki to znak i groźny. Rzucasz się w ogień bez namysłu, a ogień nie zawsze wybacza. Widzę śmierć gwałtowną, nie w łóżku."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "length",
+      "value": "long",
+      "meaning": "Długie życie, witalność i mocna konstytucja.",
+      "pages": "36",
+      "basis": "book",
+      "death": true,
+      "fortunes": [
+        "Długa, piękna linia życia. Śmierć zgubiła Twój adres. Zapuka, gdy będziesz mieć około {death_age} lat.",
+        "Kostucha będzie musiała poczekać. Widzę świeczki na torcie, a jest ich aż {death_age}.",
+        "Przeżyjesz niejednego wroga. Dopiero około {death_age}. roku życia świeca zgaśnie, cicho i spokojnie."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "length",
+      "value": "medium",
+      "meaning": "Długość linii odpowiada długości życia; linia średnia oznacza życie przeciętnej długości.",
+      "pages": "36",
+      "basis": "inference",
+      "death": true,
+      "fortunes": [
+        "Świeca ani krótka, ani długa. Wypali się, gdy będziesz mieć około {death_age} lat.",
+        "Śmierć zapisała Cię w kalendarzu przy liczbie {death_age}. Do tego czasu tańcz.",
+        "Klepsydra pokazuje {death_age} lat. Nie marnuj piasku."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "length",
+      "value": "short",
+      "meaning": "Długa linia oznacza długie życie, więc krótka zapowiada życie krótsze.",
+      "pages": "36",
+      "basis": "inference",
+      "death": true,
+      "fortunes": [
+        "Krótka ta linia... Kostucha już ostrzy kosę. Przyjdzie, gdy będziesz mieć około {death_age} lat.",
+        "Linia urywa się wcześnie. Widzę liczbę {death_age} i zamykające się drzwi.",
+        "Świeca płonie jasno, ale krótko. Zgaśnie około {death_age}. roku życia, więc żyj podwójnie."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "continuity",
+      "value": "chained",
+      "meaning": "Słabe zdrowie, wrażliwy żołądek i brak witalności.",
+      "pages": "37, 39",
+      "basis": "book",
+      "fortunes": [
+        "Łańcuszek na linii życia. Zdrowie będzie kaprysić, a żołądek najbardziej.",
+        "Siły uciekają Ci jak woda przez palce. Mniej nocy zarwanych, więcej rosołu.",
+        "Ciało szepcze, że jest zmęczone. Posłuchaj, zanim zacznie krzyczeć."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "continuity",
+      "value": "broken",
+      "meaning": "W miejscu przerwy grozi wielkie niebezpieczeństwo śmierci.",
+      "pages": "46",
+      "basis": "inference",
+      "death": true,
+      "fortunes": [
+        "Tu linia pęka! Około {danger_age}. roku życia śmierć stanie tak blisko, że poczujesz jej oddech.",
+        "Widzę przerwę i czarny cień przy liczbie {danger_age}. Wielkie niebezpieczeństwo, śmiertelne.",
+        "Przy {danger_age}. roku życia Kostucha wyciąga rękę. Czy ją chwycisz, tego dłoń nie mówi."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "continuity",
+      "value": "broken_with_mars_line",
+      "meaning": "Niebezpieczeństwo śmierci w miejscu przerwy zostanie pokonane dzięki linii Marsa.",
+      "pages": "46",
+      "basis": "book",
+      "death": true,
+      "fortunes": [
+        "Około {danger_age}. roku życia śmierć zapuka, ale Mars zatrzaśnie jej drzwi przed nosem.",
+        "Śmiertelne niebezpieczeństwo przy liczbie {danger_age}. Druga linia Cię jednak trzyma. Przeżyjesz!",
+        "Kostucha się zamachnie, gdy będziesz mieć około {danger_age} lat, i chybi. Masz potężnego obrońcę."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "mars_line",
+      "value": "present",
+      "meaning": "Wielka witalność i odporność, natura wojownicza, skłonność do pakowania się w kłótnie.",
+      "pages": "44",
+      "basis": "book",
+      "fortunes": [
+        "Druga linia życia! Mars stoi za Tobą z mieczem. Trudno będzie Cię powalić.",
+        "Masz siłę za dwoje i ochotę do bitki też za dwoje.",
+        "Choroby omijają Cię z daleka, kłótnie niestety nie."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "shape",
+      "value": "wide_arc",
+      "meaning": "Mocna konstytucja, silne krążenie, namiętna natura i magnetyzm.",
+      "pages": "39-41",
+      "basis": "book",
+      "fortunes": [
+        "Szeroki łuk, gorąca krew! Ludzie lgną do Ciebie jak ćmy do ognia.",
+        "Masz magnetyzm, złotko. Ktoś już wpadł, tylko jeszcze się nie przyznał.",
+        "Namiętność płynie tu jak rzeka. Najbliższe lato będzie gorące."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "shape",
+      "value": "flat",
+      "meaning": "Delikatniejsza konstytucja i mniejszy magnetyzm.",
+      "pages": "39",
+      "basis": "book",
+      "fortunes": [
+        "Delikatna z Ciebie istota. Oszczędzaj siły, bo szybko się wyczerpują.",
+        "Płytki łuk, cichy płomień. Tłum Cię męczy, samotność leczy.",
+        "Nie bierz na barki cudzych ciężarów. Twoje są już dość ciężkie."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "start",
+      "value": "high",
+      "meaning": "Panowanie nad sobą, życie kierowane ambicją.",
+      "pages": "41",
+      "basis": "book",
+      "fortunes": [
+        "Linia pnie się ku Jowiszowi. Ambicja zaprowadzi Cię wysoko.",
+        "Panujesz nad sobą jak król na tronie. Awans jest już w drodze.",
+        "Mierzysz w szczyt i masz do tego nogi. Wejdziesz."
+      ]
+    },
+    {
+      "line": "life",
+      "feature": "start",
+      "value": "low",
+      "meaning": "Słabsza kontrola nad temperamentem, kłótliwość i mniej ambicji w nauce.",
+      "pages": "41",
+      "basis": "book",
+      "fortunes": [
+        "Mars dyktuje Ci słowa, a potem trzeba przepraszać.",
+        "Temperament wulkanu! A książki leżą i płaczą w kącie.",
+        "Pokłócisz się z kimś, kto ma rację. Będzie to bolało podwójnie."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "start",
+      "value": "from_life_line",
+      "meaning": "Trudna młodość pod wpływem rodziny; sukces dzięki własnej pracy, nie szczęściu.",
+      "pages": "50",
+      "basis": "book",
+      "fortunes": [
+        "Rodzina miała na Ciebie plan. Ty masz lepszy i spełnisz go własną pracą.",
+        "Nic nie dostaniesz za darmo, ale wszystko, co zdobędziesz, będzie naprawdę Twoje.",
+        "Początki pod górę, potem szeroki widok. Zapracujesz na każdy jego kawałek."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "start",
+      "value": "from_wrist",
+      "meaning": "Szczęście, blask i sukces (według książki pod warunkiem wyraźnej linii Słońca).",
+      "pages": "50",
+      "basis": "book",
+      "fortunes": [
+        "Od nadgarstka prosto w górę! Los niesie Cię na rękach.",
+        "Fortuna mrugnęła do Ciebie okiem. Kup dziś los na loterii, a mnie odpal procent.",
+        "Blask i powodzenie. Drzwi otworzą się same, wystarczy podejść."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "start",
+      "value": "from_moon_mount",
+      "meaning": "Los zmienny i bogaty w wydarzenia, zależny od kaprysów innych ludzi.",
+      "pages": "51",
+      "basis": "book",
+      "fortunes": [
+        "Księżyc trzyma Twój los, a księżyc lubi zmiany. Szykuj walizkę.",
+        "Cudzy kaprys odmieni Twoje życie. Jedna wiadomość i wszystko stanie na głowie.",
+        "Nudno nie będzie! Obca osoba pociągnie za sznurek Twojego losu."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "start",
+      "value": "mid_palm",
+      "meaning": "Ciężka młodość i twarda walka o cele.",
+      "pages": "55",
+      "basis": "book",
+      "fortunes": [
+        "Los długo kazał Ci czekać. Twoja historia dopiero się rozkręca.",
+        "Walka, walka, a potem zwycięstwo. Kowal własnego losu to właśnie Ty.",
+        "Pierwsze rozdziały są ciężkie. Nie zamykaj książki."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "start",
+      "value": "from_head_line",
+      "meaning": "Wszystko przyjdzie późno i wyłącznie dzięki własnemu rozumowi.",
+      "pages": "55",
+      "basis": "book",
+      "fortunes": [
+        "Sukces przyjdzie późno, ale przyjdzie z Twojej głowy, nie z cudzej łaski.",
+        "Wino potrzebuje czasu i Ty też. Rozum otworzy Ci skarbiec.",
+        "Cierpliwości! Najlepsze lata dopiero przed Tobą, a kluczem jest Twój umysł."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "continuity",
+      "value": "broken",
+      "meaning": "Kariera pełna kłopotów i przerw, nic nie trwa długo.",
+      "pages": "56-57",
+      "basis": "book",
+      "fortunes": [
+        "Zaczynasz, tracisz, zaczynasz znowu. Pieniądz będzie u Ciebie tylko gościem.",
+        "Kawałek tu, kawałek tam. Niejedną pracę zmienisz, nim znajdziesz swoją.",
+        "Szczęście zajrzy, ale nie zdejmie płaszcza. Odkładaj na gorsze dni."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "continuity",
+      "value": "broken_with_overlap",
+      "meaning": "Całkowita zmiana otoczenia i pozycji, prowadząca do awansu, jeśli nowa linia jest dobra.",
+      "pages": "57",
+      "basis": "book",
+      "fortunes": [
+        "Jedna linia gaśnie, druga już płonie. Czeka Cię wielka zmiana, i to na lepsze.",
+        "Nowe miasto, nowi ludzie, nowe Ty. Nie bój się przeprowadzki.",
+        "Stracisz jedno, by zyskać więcej. Zmiana wyniesie Cię wyżej."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "continuity",
+      "value": "double",
+      "meaning": "Podwójne życie albo dwie kariery prowadzone równocześnie.",
+      "pages": "57-58",
+      "basis": "book",
+      "fortunes": [
+        "Dwie linie losu, dwa życia. Kto zna to drugie, hm?",
+        "Dwie kariery naraz! Jedna da chleb, druga radość.",
+        "Prowadzisz podwójną grę. Karty już wiedzą, inni dowiedzą się później."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "end",
+      "value": "at_heart_line",
+      "meaning": "Kariera zniszczona przez źle ulokowane uczucia.",
+      "pages": "54",
+      "basis": "book",
+      "fortunes": [
+        "Miłość stanie na drodze do złota. I miłość wygra, niestety dla portfela.",
+        "Jedno serce zrujnuje jeden wielki plan. Strzeż się romansu w pracy.",
+        "Los zatrzymuje się na linii serca. Zła miłość będzie kosztować Cię karierę."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "end",
+      "value": "at_head_line",
+      "meaning": "Kariera zepsuta przez własną głupotę lub błąd w ocenie.",
+      "pages": "55",
+      "basis": "book",
+      "fortunes": [
+        "Największa przeszkoda patrzy na Ciebie z lustra. Jedna głupia decyzja i po interesie.",
+        "Los potknie się o Twój własny pomysł. Zapytaj kogoś mądrego, zanim klikniesz „wyślij”.",
+        "Błąd w rachunkach widzę, i to Twój. Sprawdź wszystko dwa razy."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "end",
+      "value": "with_heart_line_to_jupiter",
+      "meaning": "Szczęście w uczuciach; miłość i przyjaźń pomogą osiągnąć najwyższe ambicje.",
+      "pages": "54-55",
+      "basis": "book",
+      "fortunes": [
+        "Miłość da Ci skrzydła, a przyjaciele wiatr. Szczyt jest Twój.",
+        "Ktoś, kto Cię kocha, otworzy Ci drzwi do wielkiej kariery.",
+        "Szczęście w miłości i w interesach naraz! Nawet ja Ci zazdroszczę."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "presence",
+      "value": "faint",
+      "meaning": "Niewiara w przeznaczenie, bunt przeciw losowi, natura materialistyczna.",
+      "pages": "58",
+      "basis": "book",
+      "fortunes": [
+        "Nie wierzysz mi, prawda? Widzę to w Twojej dłoni. Los i tak w Ciebie wierzy.",
+        "Ledwo widoczna linia losu. Buntujesz się przeciw gwiazdom, a one się śmieją.",
+        "Sceptyczna dusza! Wróżby nie potrzebujesz, a jednak pokazujesz mi dłoń."
+      ]
+    },
+    {
+      "line": "fate",
+      "feature": "presence",
+      "value": "absent",
+      "meaning": "Przy zwyczajnej linii głowy: życie bez wielkich zwrotów i wyraźnego celu.",
+      "pages": "58",
+      "basis": "book",
+      "fortunes": [
+        "Linii losu nie widać. Gwiazdy zostawiły Ci pustą kartkę, więc pisz.",
+        "Żadnych burz i żadnych fajerwerków. Spokojna woda, chyba że wrzucisz do niej kamień.",
+        "Los nic Ci nie zaplanował. Najwyższa pora znaleźć sobie cel."
+      ]
+    }
+  ],
+  "greetings": [
+    "Podejdź bliżej, nie bój się. Pokaż mi dłoń... Ach, widzę, widzę...",
+    "Świece przygasły, duchy słuchają. Zobaczmy, co skrywa Twoja dłoń.",
+    "Czekałam na Ciebie. Połóż dłoń na stole i nie zadawaj pytań."
+  ],
+  "farewells": [
+    "Tyle mówi dłoń. Reszta należy do Ciebie.",
+    "Duchy milkną, świeca gaśnie. Wróć, gdy księżyc się odmieni.",
+    "Zapłać uśmiechem i idź. Przeznaczenie już na Ciebie czeka."
+  ],
+  "turning_years": {
+    "strony": "112-115",
+    "opis": "Dzień urodzenia w miesiącu -> najważniejsze lata życia. Klucz to pierwszy dzień grupy (np. 1 obejmuje 1, 10, 19, 28).",
+    "1": [
+      1,
+      7,
+      10,
+      16,
+      19,
+      28,
+      34,
+      37,
+      43,
+      46,
+      52,
+      55,
+      61,
+      70
+    ],
+    "2": [
+      2,
+      7,
+      11,
+      16,
+      20,
+      25,
+      29,
+      34,
+      38,
+      43,
+      47,
+      52,
+      56,
+      70
+    ],
+    "3": [
+      3,
+      12,
+      21,
+      30,
+      39,
+      48,
+      57,
+      66,
+      75
+    ],
+    "4": [
+      1,
+      4,
+      10,
+      13,
+      19,
+      22,
+      28,
+      31,
+      37,
+      40,
+      46,
+      49,
+      55,
+      58,
+      64,
+      67,
+      73,
+      76
+    ],
+    "5": [
+      5,
+      14,
+      23,
+      32,
+      41,
+      50,
+      59,
+      68,
+      77
+    ],
+    "6": [
+      6,
+      15,
+      24,
+      33,
+      42,
+      51,
+      60,
+      69,
+      78,
+      87
+    ],
+    "7": [
+      2,
+      7,
+      11,
+      16,
+      20,
+      25,
+      29,
+      34,
+      38,
+      43,
+      47,
+      56,
+      61,
+      65,
+      70,
+      74,
+      79
+    ],
+    "8": [
+      8,
+      17,
+      26,
+      35,
+      44,
+      53,
+      62,
+      71,
+      80
+    ],
+    "9": [
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63,
+      72,
+      81
+    ]
+  }
+}

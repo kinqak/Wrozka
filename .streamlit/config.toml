@@ -1,0 +1,20 @@
+[server]
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#f2d59b"
+backgroundColor = "#080d1c"
+secondaryBackgroundColor = "#141c33"
+textColor = "#f5f5f7"
+borderColor = "#36405e"
+font = "-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+baseFontSize = 17
+baseRadius = "14px"
+showWidgetBorder = true
