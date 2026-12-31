@@ -21,7 +21,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 from classic import find_creases
-from common import DATA, LINES, RESULTS, draw, length, read_label, resample, yolo_lines
+from common import DATA, LINES, RESULTS, draw, read_label, resample, yolo_lines
 from experiments import EXPERIMENTS
 from features import REQUIRED, palm_features
 
@@ -35,10 +35,10 @@ FEATURES = [("heart", "start"), ("heart", "length"), ("heart", "position"), ("he
 def load_detector(name):
     """Wczytuje model i zwraca funkcję, która na zdjęciu znajduje linie."""
     weights = RESULTS / name / "weights" / "best.pt"
-    if name == "unet":
+    if name.startswith("unet"):
         from unet import load_model, unet_lines
         model = load_model(weights)
-        return lambda bgr: unet_lines(model, bgr)
+        return lambda bgr: unet_lines(model, bgr, 480 if name == "unet_480" else 320)
     from ultralytics import YOLO
     model = YOLO(weights)
     return lambda bgr: yolo_lines(model, bgr, 320 if name == "yolo_320" else 640)
@@ -53,7 +53,7 @@ def nearest(a, b):
 def evaluate(name, split):
     """Liczy wyniki jednego modelu. Dla sieci zapisuje też przykładowe zdjęcia."""
     detect = None if name == "classic" else load_detector(name)
-    f1, errors, length_errors, same, photos = [], [], [], [], []
+    f1, errors, same, photos = [], [], [], []
     for path in sorted((DATA / split / "images").iterdir()):
         bgr = cv2.imread(str(path))
         truth = read_label(DATA / split / "labels" / f"{path.stem}.txt", bgr.shape[1], bgr.shape[0])
@@ -74,8 +74,7 @@ def evaluate(name, split):
         error = [np.mean([d.mean() for d in nearest(resample(truth[n]), resample(lines[n]))]) / size
                  if n in lines else np.inf for n in LINES]
         errors.append(error)
-        length_errors += [abs(length(lines[n]) / length(truth[n]) - 1) for n in lines]
-        if name != "unet" and all(n in lines for n in REQUIRED):
+        if name.startswith("yolo") and all(n in lines for n in REQUIRED):
             t, m = palm_features(truth)[0], palm_features(lines)[0]
             same.append([t[line].get(k) == m[line].get(k) for line, k in FEATURES])
         photos.append((np.mean(error), path, lines, truth))
@@ -86,8 +85,7 @@ def evaluate(name, split):
         hit = errors < 0.05
         result |= {"hit": hit.mean(), "all_4": hit.all(1).mean()}
         result |= {f"hit_{n}": hit[:, i].mean() for i, n in enumerate(LINES)}
-        result |= {"median_error": np.median(errors[np.isfinite(errors)]),
-                   "median_length_error": np.median(length_errors)}
+        result["median_error"] = np.median(errors[np.isfinite(errors)])
     if same:
         result["features"] = np.mean(same)
         result |= {f"feature_{line}_{k}": v for (line, k), v in zip(FEATURES, np.mean(same, axis=0))}
@@ -108,9 +106,9 @@ def save_board(photos, path, side=420):
 
 def bar_chart(filename, title, table, columns):
     """Wykres słupkowy, osobna część dla każdej kolumny z tabeli."""
-    fig, axes = plt.subplots(1, len(columns), figsize=(5 + 2.2 * len(columns), 4), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(columns), figsize=(5 + 2.2 * len(columns), 5.5), sharey=True, squeeze=False)
     for ax, (panel, column) in zip(axes[0], columns.items()):
-        rows = [r for r in table if r["split"] == "test" and r[column]]
+        rows = [r for r in table if r["split"] == "test" and r[column] and "seed" not in r["model"]]
         bars = ax.barh([LABELS[r["model"]] for r in rows], [float(r[column]) for r in rows],
                        height=0.55, color="#257de0")
         ax.bar_label(bars, fmt="%.1f", padding=3, fontsize=8)
@@ -122,14 +120,14 @@ def bar_chart(filename, title, table, columns):
     plt.close(fig)
 
 
-def learning_curves(filename, title, series):
-    """Pokazuje, jak YOLO uczyło się z epoki na epokę."""
+def learning_curves(filename, title, series, column="metrics/mAP50-95(P)", ylabel="mAP50-95"):
+    """Pokazuje, jak sieć uczyła się z epoki na epokę."""
     fig, ax = plt.subplots(figsize=(7, 4))
-    for (label, name), color in zip(series.items(), ["#257de0", "#f47230", "#00b894"]):
+    for (label, name), color in zip(series.items(), ["#257de0", "#f47230", "#00b894", "#8e44ad"]):
         with open(RESULTS / name / "results.csv") as f:
-            y = [float(r["metrics/mAP50-95(P)"]) for r in csv.DictReader(f)]
+            y = [float(r[column]) for r in csv.DictReader(f)]
         ax.plot(range(1, len(y) + 1), y, label=label, color=color, lw=2)
-    ax.set(title=title, xlabel="epoka", ylabel="mAP50-95 (walidacja)", ylim=0)
+    ax.set(title=title, xlabel="epoka", ylabel=f"{ylabel} (walidacja)", ylim=0)
     ax.grid(axis="y", color="#e6e6e6")
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False)
@@ -149,6 +147,12 @@ def make_charts(table):
                     {"model bazowy": "yolo_30", "bez transferu wiedzy": "yolo_scratch", "obraz 320×320": "yolo_320"})
     learning_curves("curves_rotation.png", "Wpływ augmentacji obrotem",
                     {"obrót ±20°": "yolo_30", "bez obrotu": "yolo_no_rotation"})
+    learning_curves("curves_unet_optimizer.png", "U-Net: optymalizator i współczynnik uczenia",
+                    {"AdamW 0,001 (bazowy)": "unet", "AdamW 0,01": "unet_lr_high", "AdamW 0,0001": "unet_lr_low",
+                     "SGD 0,01": "unet_sgd"}, "val_dice", "Dice")
+    learning_curves("curves_unet_setup.png", "U-Net: augmentacja, funkcja straty i rozdzielczość",
+                    {"model bazowy": "unet", "bez augmentacji": "unet_no_augment", "strata tylko BCE": "unet_no_dice",
+                     "obraz 480×480": "unet_480"}, "val_dice", "Dice")
 
 
 def main():
@@ -160,7 +164,7 @@ def main():
                 table.append({"model": name, "split": split, **evaluate(name, split)})
                 print({k: table[-1].get(k) for k in ("model", "split", "hit", "f1", "features")}, flush=True)
         with open(OUT / "table.csv", "w", newline="") as f:
-            writer = csv.DictWriter(f, table[-1])
+            writer = csv.DictWriter(f, max(table, key=len))
             writer.writeheader()
             writer.writerows(table)
     with open(OUT / "table.csv") as f:

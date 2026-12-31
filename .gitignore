@@ -22,3 +22,6 @@ results/*/weights/*
 !results/*/results.csv
 !results/*/done.txt
 !results/comparison/*
+# modele z dodatkowych eksperymentów (za duże, zostają tylko ich wyniki)
+results/unet_*/weights/
+results/*_seed*/weights/

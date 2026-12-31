@@ -19,6 +19,7 @@ p.add_argument("--epochs", type=int, default=30)
 p.add_argument("--size", type=int, default=640, help="bok zdjęcia w pikselach")
 p.add_argument("--lr", type=float, default=0.001, help="krok uczenia")
 p.add_argument("--rotation", type=float, default=20, help="o ile stopni losowo obracać zdjęcia")
+p.add_argument("--seed", type=int, default=42, help="ziarno losowości")
 p.add_argument("--resume", action="store_true")
 a = p.parse_args()
 
@@ -30,5 +31,5 @@ else:
         model.load(a.weights)  # zaczynamy od wag nauczonych na zwykłych zdjęciach (COCO)
     model.train(data=str(DATA / "data.yaml"), project=str(RESULTS), name=a.name, exist_ok=True,
                 epochs=a.epochs, patience=a.epochs, imgsz=a.size, batch=16, optimizer="AdamW",
-                lr0=a.lr, degrees=a.rotation, workers=4, seed=42,
+                lr0=a.lr, degrees=a.rotation, workers=4, seed=a.seed,
                 device="mps" if torch.backends.mps.is_available() else None)

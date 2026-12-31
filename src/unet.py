@@ -50,22 +50,22 @@ class UNet(nn.Module):
         return self.output(x)
 
 
-def to_square(bgr):
+def to_square(bgr, size=SIZE):
     """Zmniejsza zdjęcie do kwadratu z szarym marginesem. Zwraca je razem ze skalą."""
-    s = SIZE / max(bgr.shape[:2])
-    small = cv2.resize(bgr, (min(SIZE, round(bgr.shape[1] * s)), min(SIZE, round(bgr.shape[0] * s))),
+    s = size / max(bgr.shape[:2])
+    small = cv2.resize(bgr, (min(size, round(bgr.shape[1] * s)), min(size, round(bgr.shape[0] * s))),
                        interpolation=cv2.INTER_AREA)
-    square = np.full((SIZE, SIZE, 3), 114, np.uint8)
+    square = np.full((size, size, 3), 114, np.uint8)
     square[:small.shape[0], :small.shape[1]] = small
     return square, s
 
 
-def load_set(name):
+def load_set(name, size=SIZE):
     """Wczytuje do pamięci wszystkie zdjęcia i punkty z jednego zbioru."""
     images, points = [], []
     for path in sorted((DATA / name / "images").iterdir()):
         bgr = cv2.imread(str(path))
-        image, s = to_square(bgr)
+        image, s = to_square(bgr, size)
         label = read_label(DATA / name / "labels" / f"{path.stem}.txt", bgr.shape[1], bgr.shape[0])
         images.append(image)
         points.append(np.stack([label[n] * s for n in LINES]).astype(np.float32))
@@ -78,19 +78,20 @@ def make_batch(images, points, indices, rng=None):
     Gdy podamy `rng`, zdjęcia są losowo obracane, odbijane, skalowane, przesuwane i rozjaśniane.
     """
     xs, ys = [], []
+    size = images.shape[1]
     for i in indices:
         image, p = images[i], points[i]
         if rng is not None:
-            m = cv2.getRotationMatrix2D((SIZE / 2, SIZE / 2), rng.uniform(-20, 20), rng.uniform(0.8, 1.3))
+            m = cv2.getRotationMatrix2D((size / 2, size / 2), rng.uniform(-20, 20), rng.uniform(0.8, 1.3))
             if rng.random() < 0.5:
-                m = m @ np.array([[-1, 0, SIZE], [0, 1, 0], [0, 0, 1.0]])
-            m[:, 2] += [rng.uniform(-0.1, 0.1) * SIZE, rng.uniform(-0.1, 0.1) * SIZE]
-            image = cv2.warpAffine(image, m, (SIZE, SIZE), borderValue=(114, 114, 114))
+                m = m @ np.array([[-1, 0, size], [0, 1, 0], [0, 0, 1.0]])
+            m[:, 2] += [rng.uniform(-0.1, 0.1) * size, rng.uniform(-0.1, 0.1) * size]
+            image = cv2.warpAffine(image, m, (size, size), borderValue=(114, 114, 114))
             image = cv2.convertScaleAbs(image, alpha=rng.uniform(0.7, 1.3), beta=rng.uniform(-20, 20))
             p = p @ m[:, :2].T + m[:, 2]
-        mask = np.zeros((4, SIZE, SIZE), np.uint8)
+        mask = np.zeros((4, size, size), np.uint8)
         for k in range(4):
-            cv2.polylines(mask[k], [np.round(p[k]).astype(np.int32)], False, 1, thickness=3)
+            cv2.polylines(mask[k], [np.round(p[k]).astype(np.int32)], False, 1, thickness=round(3 * size / SIZE))
         xs.append(image)
         ys.append(mask)
     x = torch.from_numpy(np.stack(xs)).permute(0, 3, 1, 2).float() / 255
@@ -102,10 +103,12 @@ def dice(p, y):
     return ((2 * (p * y).sum((2, 3)) + 1) / (p.sum((2, 3)) + y.sum((2, 3)) + 1)).mean()
 
 
-def loss_fn(output, y):
+def loss_fn(output, y, with_dice=True):
+    """Strata: BCE ocenia każdy piksel osobno, a Dice całą linię naraz."""
     # piksele linii liczą się 10 razy mocniej, bo jest ich bardzo mało
     weight = torch.full((1, 1, 1), 10.0, device=y.device)
-    return F.binary_cross_entropy_with_logits(output, y, pos_weight=weight) + 1 - dice(output.sigmoid(), y)
+    bce = F.binary_cross_entropy_with_logits(output, y, pos_weight=weight)
+    return bce + 1 - dice(output.sigmoid(), y) if with_dice else bce
 
 
 def map_to_line(prob):
@@ -127,9 +130,9 @@ def load_model(path):
 
 
 @torch.no_grad()
-def unet_lines(model, bgr):
+def unet_lines(model, bgr, size=SIZE):
     """Znajduje linie na jednym zdjęciu i przelicza je na jego oryginalny rozmiar."""
-    image, s = to_square(bgr)
+    image, s = to_square(bgr, size)
     maps = model(torch.from_numpy(image).permute(2, 0, 1)[None].float() / 255).sigmoid()[0].numpy()
     lines = {n: map_to_line(m) for n, m in zip(LINES, maps)}
     return {n: p / s for n, p in lines.items() if p is not None}
@@ -139,29 +142,39 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--name", default="unet")
     p.add_argument("--epochs", type=int, default=30)
+    p.add_argument("--size", type=int, default=SIZE, help="bok zdjęcia w pikselach")
+    p.add_argument("--lr", type=float, default=0.001, help="krok uczenia")
+    p.add_argument("--optimizer", choices=["adamw", "sgd"], default="adamw")
+    p.add_argument("--no-augment", action="store_true", help="bez losowych zmian zdjęć")
+    p.add_argument("--no-dice", action="store_true", help="strata tylko BCE")
+    p.add_argument("--seed", type=int, default=42, help="ziarno losowości")
     a = p.parse_args()
 
-    torch.manual_seed(42)
+    torch.manual_seed(a.seed)
     device = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
     folder = RESULTS / a.name
     (folder / "weights").mkdir(parents=True, exist_ok=True)
     print("Loading images...")
-    train_x, train_p = load_set("train")
-    valid_x, valid_p = load_set("valid")
+    train_x, train_p = load_set("train", a.size)
+    valid_x, valid_p = load_set("valid", a.size)
     model = UNet().to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=1e-4)
+    if a.optimizer == "adamw":
+        optimizer = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-4)
+    else:
+        optimizer = torch.optim.SGD(model.parameters(), lr=a.lr, momentum=0.9, weight_decay=1e-4)
+    # krok uczenia maleje z każdą epoką, żeby pod koniec sieć uczyła się ostrożniej
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, a.epochs, eta_min=0.00001)
     best, history = -1.0, []
 
     for epoch in range(a.epochs):
-        start, rng = time.time(), random.Random(1000 + epoch)
+        start, rng = time.time(), random.Random(1000 * a.seed + epoch)
         order = rng.sample(range(len(train_x)), len(train_x))
         # nauka na zbiorze treningowym
         model.train()
         losses = []
         for i in range(0, len(train_x) - BATCH + 1, BATCH):
-            x, y = make_batch(train_x, train_p, order[i:i + BATCH], rng)
-            loss = loss_fn(model(x.to(device)), y.to(device))
+            x, y = make_batch(train_x, train_p, order[i:i + BATCH], None if a.no_augment else rng)
+            loss = loss_fn(model(x.to(device)), y.to(device), not a.no_dice)
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
@@ -175,7 +188,7 @@ def main():
             for i in range(0, len(valid_x), BATCH):
                 x, y = make_batch(valid_x, valid_p, range(i, min(i + BATCH, len(valid_x))))
                 output, y = model(x.to(device)), y.to(device)
-                valid += [(loss_fn(output, y).item(), dice(output.sigmoid(), y).item())] * len(x)
+                valid += [(loss_fn(output, y, not a.no_dice).item(), dice(output.sigmoid(), y).item())] * len(x)
         valid_loss, valid_dice = np.mean(valid, axis=0)
         history.append([epoch + 1, np.mean(losses), valid_loss, valid_dice])
         with open(folder / "results.csv", "w", newline="") as f:

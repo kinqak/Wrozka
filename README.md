@@ -20,11 +20,12 @@ oraz klasyczną metodę przetwarzania obrazu. Zbiór testowy liczy 429 zdjęć.
 
 | Model | F1 | Linie wykryte poprawnie |
 |---|---|---|
-| U-Net | **90,4%** | 96,5% |
+| U-Net (średnia z 3 treningów) | **90,1%** | 96,4% |
+| YOLOv8-pose, 30 epok (średnia z 3 treningów) | 86,2% | 96,2% |
 | YOLOv8-pose, 60 epok (użyty w aplikacji) | 86,4% | 96,0% |
 | Metoda klasyczna | 49,3% | – |
 
-Definicje miar, pozostałe eksperymenty i analizę błędów zawiera raport.
+Łącznie wytrenowano 18 modeli. Definicje miar, pozostałe eksperymenty i analizę błędów zawiera raport.
 
 ## Uruchomienie
 
@@ -68,7 +69,7 @@ Obsługiwane formaty zdjęć: JPG, PNG i HEIC.
 | `src/features.py` | ekstrakcja cech linii |
 | `src/common.py` | funkcje wspólne |
 | `fortunes/` | baza opisów i generowanie wróżby |
-| `results/` | wytrenowane modele i wyniki |
+| `results/` | wyniki wszystkich eksperymentów i wagi 8 modeli (wagi pozostałych pominięto ze względu na rozmiar) |
 
 ## Odtworzenie treningu
 
