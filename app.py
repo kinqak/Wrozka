@@ -1,6 +1,6 @@
-"""Web page of the fortune teller. It works only on this computer.
+"""Strona internetowa z wróżką.
 
-    streamlit run app.py
+    python -m streamlit run app.py
 """
 import sys
 from datetime import date
@@ -16,13 +16,13 @@ from features import REQUIRED, palm_features
 from fortune_teller import tell_fortune
 
 
-@st.cache_resource  # the model is loaded once, not after every click
+@st.cache_resource  # model wczytuje się raz, a nie po każdym kliknięciu
 def load_model():
     return YOLO(RESULTS / "yolo_60" / "weights" / "best.pt")
 
 
 def count_age(born, today):
-    """One year less if this year's birthday has not come yet."""
+    """Liczy wiek. Jeśli urodziny w tym roku dopiero będą, odejmuje rok."""
     return today.year - born.year - ((today.month, today.day) < (born.month, born.day))
 
 
@@ -41,6 +41,7 @@ if right.button("Odczytaj moją dłoń", width="stretch"):
         st.warning("Dodaj zdjęcie dłoni i wybierz datę urodzenia.")
         st.stop()
 
+    # exif_transpose obraca zdjęcie tak, jak było zrobione telefonem
     image = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
     with st.spinner("Wróżka patrzy na Twoją dłoń..."):
         lines = yolo_lines(load_model(), image)
@@ -51,6 +52,7 @@ if right.button("Odczytaj moją dłoń", width="stretch"):
     features, life_length = palm_features(lines)
     fortune = tell_fortune(features, life_length, count_age(born, date.today()), born.day)
 
+    # po lewej zdjęcie z liniami, po prawej wróżba
     left.image(draw(image, lines))
     names = {"heart": "serce", "head": "głowa", "life": "życie", "fate": "los"}
     left.html("<div class='legend'>" + "".join(

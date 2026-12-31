@@ -1,6 +1,6 @@
-"""Fortune teller: palm photo -> lines found by the network -> features -> fortune.
+"""Wróżka w terminalu. Sieć znajduje linie na zdjęciu, z linii robimy cechy, a z cech wróżbę.
 
-    python main.py my_palm.jpg --age 24 --day 5
+    python main.py moja_dlon.jpg --age 24 --day 5
 """
 import argparse
 import sys
@@ -15,11 +15,12 @@ from features import REQUIRED, palm_features
 from fortune_teller import tell_fortune
 
 p = argparse.ArgumentParser()
-p.add_argument("photo", type=Path, help="JPG, PNG or HEIC file")
+p.add_argument("photo", type=Path, help="zdjęcie JPG, PNG lub HEIC")
 p.add_argument("--age", type=int, default=0)
-p.add_argument("--day", type=int, choices=range(1, 32), help="day of birth")
+p.add_argument("--day", type=int, choices=range(1, 32), help="dzień urodzenia")
 a = p.parse_args()
 
+# exif_transpose obraca zdjęcie tak, jak było zrobione telefonem
 image = ImageOps.exif_transpose(Image.open(a.photo)).convert("RGB")
 lines = yolo_lines(YOLO(RESULTS / "yolo_60" / "weights" / "best.pt"), image)
 if any(n not in lines for n in REQUIRED):

@@ -1,8 +1,8 @@
-"""Small U-Net trained from scratch: for every pixel it says which palm line it belongs to.
+"""Nasza mała sieć U-Net, uczona od zera. Dla każdego piksela mówi, na której linii leży.
 
     python src/unet.py
 
-The network has 4 outputs (one per line), because the lines can cross and overlap.
+Sieć ma 4 wyjścia, po jednym na linię, bo linie mogą się przecinać.
 """
 import argparse
 import csv
@@ -17,11 +17,12 @@ import torch.nn.functional as F
 
 from common import DATA, LINES, RESULTS, read_label
 
-SIZE = 320  # image side in pixels
+SIZE = 320  # bok zdjęcia w pikselach
 BATCH = 16
 
 
 def block(n_in, n_out):
+    """Klocek, z którego zbudowana jest cała sieć: dwa razy konwolucja, BatchNorm i ReLU."""
     return nn.Sequential(nn.Conv2d(n_in, n_out, 3, padding=1, bias=False), nn.BatchNorm2d(n_out), nn.ReLU(True),
                          nn.Conv2d(n_out, n_out, 3, padding=1, bias=False), nn.BatchNorm2d(n_out), nn.ReLU(True))
 
@@ -34,21 +35,23 @@ class UNet(nn.Module):
         self.upsample = nn.ModuleList(nn.ConvTranspose2d(a, b, 2, 2) for a, b in pairs)
         self.up = nn.ModuleList(block(2 * b, b) for _, b in pairs)
         self.output = nn.Conv2d(channels[0], len(LINES), 1)
-        # each line covers less than 1% of pixels, so the network starts by assuming "no line here"
+        # linia to mniej niż 1% pikseli, więc na start sieć zakłada, że nigdzie jej nie ma
         nn.init.constant_(self.output.bias, -4.6)
 
     def forward(self, x):
+        # w dół: zdjęcie się zmniejsza, a wyniki po drodze zapamiętujemy
         skips = []
         for i, layer in enumerate(self.down):
             x = layer(x if i == 0 else F.max_pool2d(x, 2))
             skips.append(x)
+        # w górę: powiększamy i dokładamy zapamiętane szczegóły (połączenia skrótowe)
         for upsample, layer, skip in zip(self.upsample, self.up, skips[-2::-1]):
             x = layer(torch.cat([upsample(x), skip], 1))
         return self.output(x)
 
 
 def to_square(bgr):
-    """Shrinks the image into a square with a gray margin; returns the image and the scale."""
+    """Zmniejsza zdjęcie do kwadratu z szarym marginesem. Zwraca je razem ze skalą."""
     s = SIZE / max(bgr.shape[:2])
     small = cv2.resize(bgr, (min(SIZE, round(bgr.shape[1] * s)), min(SIZE, round(bgr.shape[0] * s))),
                        interpolation=cv2.INTER_AREA)
@@ -58,6 +61,7 @@ def to_square(bgr):
 
 
 def load_set(name):
+    """Wczytuje do pamięci wszystkie zdjęcia i punkty z jednego zbioru."""
     images, points = [], []
     for path in sorted((DATA / name / "images").iterdir()):
         bgr = cv2.imread(str(path))
@@ -69,7 +73,10 @@ def load_set(name):
 
 
 def make_batch(images, points, indices, rng=None):
-    """Images and masks; `rng` turns on random rotation, flip, scale, shift and brightness."""
+    """Przygotowuje porcję zdjęć i masek, czyli obrazków z narysowanymi liniami.
+
+    Gdy podamy `rng`, zdjęcia są losowo obracane, odbijane, skalowane, przesuwane i rozjaśniane.
+    """
     xs, ys = [], []
     for i in indices:
         image, p = images[i], points[i]
@@ -91,27 +98,29 @@ def make_batch(images, points, indices, rng=None):
 
 
 def dice(p, y):
+    """Jak bardzo wynik pokrywa się ze wzorem: 0 to wcale, 1 to idealnie."""
     return ((2 * (p * y).sum((2, 3)) + 1) / (p.sum((2, 3)) + y.sum((2, 3)) + 1)).mean()
 
 
 def loss_fn(output, y):
-    # line pixels count 10 times more, because there are very few of them
+    # piksele linii liczą się 10 razy mocniej, bo jest ich bardzo mało
     weight = torch.full((1, 1, 1), 10.0, device=y.device)
     return F.binary_cross_entropy_with_logits(output, y, pos_weight=weight) + 1 - dice(output.sigmoid(), y)
 
 
 def map_to_line(prob):
-    """Probability map of one line -> points along its center."""
+    """Zamienia mapę od sieci na punkty biegnące środkiem linii."""
     y, x = np.nonzero(prob > 0.5)
     if len(x) < 10:
-        return None
+        return None  # za mało pikseli, uznajemy, że linii nie ma
     p = np.c_[x, y].astype(float)
-    direction = np.linalg.svd(p - p.mean(0), full_matrices=False)[2][0]  # main direction of the line
-    piece = (p @ direction) // 4  # cut the line every 4 pixels and take the center of each piece
+    direction = np.linalg.svd(p - p.mean(0), full_matrices=False)[2][0]  # główny kierunek linii
+    piece = (p @ direction) // 4  # tniemy linię co 4 piksele i bierzemy środek każdego kawałka
     return np.array([p[piece == k].mean(0) for k in np.unique(piece)])
 
 
 def load_model(path):
+    """Wczytuje nauczoną sieć z pliku."""
     model = UNet()
     model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True)["model"])
     return model.eval()
@@ -119,6 +128,7 @@ def load_model(path):
 
 @torch.no_grad()
 def unet_lines(model, bgr):
+    """Znajduje linie na jednym zdjęciu i przelicza je na jego oryginalny rozmiar."""
     image, s = to_square(bgr)
     maps = model(torch.from_numpy(image).permute(2, 0, 1)[None].float() / 255).sigmoid()[0].numpy()
     lines = {n: map_to_line(m) for n, m in zip(LINES, maps)}
@@ -146,6 +156,7 @@ def main():
     for epoch in range(a.epochs):
         start, rng = time.time(), random.Random(1000 + epoch)
         order = rng.sample(range(len(train_x)), len(train_x))
+        # nauka na zbiorze treningowym
         model.train()
         losses = []
         for i in range(0, len(train_x) - BATCH + 1, BATCH):
@@ -157,6 +168,7 @@ def main():
             losses.append(loss.item())
         scheduler.step()
 
+        # sprawdzenie na walidacji, tu sieć już się nie uczy
         model.eval()
         valid = []
         with torch.no_grad():
@@ -168,6 +180,7 @@ def main():
         history.append([epoch + 1, np.mean(losses), valid_loss, valid_dice])
         with open(folder / "results.csv", "w", newline="") as f:
             csv.writer(f).writerows([["epoch", "train_loss", "val_loss", "val_dice"], *history])
+        # zapisujemy tylko najlepszą epokę
         if valid_dice > best:
             best = valid_dice
             torch.save({"model": model.state_dict()}, folder / "weights" / "best.pt")

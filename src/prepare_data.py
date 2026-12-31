@@ -1,7 +1,7 @@
-"""Step 1: fixes the labels and splits the images into train / valid / test.
+"""Krok 1: poprawia etykiety i dzieli zdjęcia na trening, walidację i test.
 
-Input:  data/Palm lines recognition (Roboflow) and data/HandInfo.csv (who is in the photo)
-Output: data/prepared
+Potrzebne: data/Palm lines recognition (z Roboflow) i data/HandInfo.csv (kto jest na zdjęciu)
+Wynik:     data/prepared
 """
 import csv
 import random
@@ -18,6 +18,7 @@ SHARES = {"train": 0.70, "valid": 0.15, "test": 0.15}
 
 
 def source_and_number(name):
+    """Z nazwy pliku odczytuje, skąd jest zdjęcie i jaki ma numer."""
     for source, pattern in {"11k_hands": r"Hand_(\d+)", "FIMG": r"FIMG_(\d+)",
                             "IMG": r"IMG_(\d+)_JPG", "image_palm": r"(\d+)_image_palm"}.items():
         if m := re.match(pattern, name):
@@ -26,20 +27,20 @@ def source_and_number(name):
 
 
 def is_rotated(source, number, label):
-    """Some labels were made on images rotated by 90 degrees.
+    """Sprawdza, czy etykieta jest obrócona o 90 stopni względem zdjęcia.
 
-    In the IMG series all of them. In the FIMG series those where the fate and life lines
-    go down although the wrist is on the right (no. 355 is an exception checked by hand).
+    W serii IMG obrócone są wszystkie. W serii FIMG tylko te, w których linie losu i życia
+    biegną w dół, choć nadgarstek jest po prawej (zdjęcie 355 to wyjątek, sprawdzony ręcznie).
     """
     if source == "FIMG" and number != 355:
         rows = label[np.isin(label[:, 0], [LINES.index("fate"), LINES.index("life")])]
-        dx, dy = (rows[:, -3:-1] - rows[:, 5:7]).sum(0)  # last point minus first point
+        dx, dy = (rows[:, -3:-1] - rows[:, 5:7]).sum(0)  # ostatni punkt minus pierwszy
         return dy > dx
     return source == "IMG"
 
 
 def rotate_back(label):
-    """Undoes the rotation: point (x, y) becomes (y, 1 - x)."""
+    """Cofa obrót: punkt (x, y) zamienia się w (y, 1 - x)."""
     label = label.copy()
     label[:, [1, 2, 3, 4]] = np.c_[label[:, 2], 1 - label[:, 1], label[:, 4], label[:, 3]]
     x, y = label[:, 5::3].copy(), label[:, 6::3].copy()
@@ -48,14 +49,15 @@ def rotate_back(label):
 
 
 def make_groups(photos):
-    """All photos of one person must go to one set, otherwise the test would be too easy.
+    """Łączy zdjęcia w grupy, żeby jedna osoba nie trafiła i do treningu, i do testu.
 
-    In 11k Hands we know the person. In other sources a group is about 25 consecutive photos.
+    Inaczej test byłby za łatwy. W 11k Hands wiemy, kto jest na zdjęciu.
+    W pozostałych źródłach tego nie wiemy, więc grupa to około 25 zdjęć z rzędu.
     """
     with open(ROOT / "data" / "HandInfo.csv", encoding="utf-8-sig") as f:
         people = {int(re.search(r"\d+", r["imageName"])[0]): r["id"] for r in csv.DictReader(f)}
     groups = defaultdict(list)
-    last = defaultdict(lambda: (0, 0, 0))  # source: (block number, photos in block, previous number)
+    last = defaultdict(lambda: (0, 0, 0))  # źródło: (numer grupy, ile ma zdjęć, poprzedni numer)
     for photo in sorted(photos, key=lambda p: p["number"]):
         source, number = photo["source"], photo["number"]
         if source == "11k_hands":
@@ -70,7 +72,7 @@ def make_groups(photos):
 
 
 def assign_sets(groups):
-    """Shuffles the groups and puts each one into the set that lacks the most photos."""
+    """Miesza grupy i każdą dokłada tam, gdzie najbardziej brakuje zdjęć."""
     rng = random.Random(42)
     for source in ["11k_hands", "FIMG", "IMG", "image_palm", "other"]:
         group_list = [groups[k] for k in sorted(groups) if k[0] == source]
@@ -89,7 +91,7 @@ def main():
         text = (path.parent.parent / "labels" / f"{path.stem}.txt").read_text().split("\n")
         label = np.array([row.split() for row in text if row.strip()], dtype=float)
         original = path.name.split(".rf.")[0]
-        # skip photos without all 4 lines and duplicates
+        # pomijamy powtórki i zdjęcia, które nie mają wszystkich 4 linii
         if len(label) != 4 or set(label[:, 0]) != {0, 1, 2, 3} or original in seen:
             continue
         seen.add(original)

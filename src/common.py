@@ -1,11 +1,11 @@
-"""Helpers shared by several files: paths, reading lines, measuring and drawing."""
+"""Funkcje, z których korzysta kilka plików: ścieżki, odczyt linii, mierzenie i rysowanie."""
 from pathlib import Path
 
 import numpy as np
 from PIL import ImageDraw
 from pillow_heif import register_heif_opener
 
-register_heif_opener()  # Pillow can now open HEIC photos from iPhone
+register_heif_opener()  # dzięki temu otwierają się też zdjęcia HEIC z iPhone'a
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "prepared"
@@ -15,18 +15,19 @@ COLORS = {"fate": "#ffd400", "head": "#00b4ff", "heart": "#ff3b6b", "life": "#35
 
 
 def resample(points, count=100):
-    """Points spread evenly along a polyline."""
+    """Rozkłada punkty równo wzdłuż linii (z 10 punktów robi np. 100)."""
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
     t = np.linspace(0, d[-1], count)
     return np.c_[np.interp(t, d, points[:, 0]), np.interp(t, d, points[:, 1])]
 
 
 def length(points):
+    """Długość linii, czyli suma odległości między kolejnymi punktami."""
     return np.linalg.norm(np.diff(points, axis=0), axis=1).sum()
 
 
 def read_label(path, width, height):
-    """YOLO label file -> {line: 10 points in pixels}."""
+    """Czyta plik z etykietą i zwraca 10 punktów w pikselach dla każdej linii."""
     lines = {}
     for row in path.read_text().splitlines():
         v = [float(x) for x in row.split()]
@@ -35,16 +36,19 @@ def read_label(path, width, height):
 
 
 def yolo_lines(model, image, size=640):
-    """Most confident detection of each line. The threshold is low, because YOLO is unsure about the fate line."""
+    """Dla każdej linii bierze to wykrycie, którego YOLO jest najbardziej pewne.
+
+    Próg pewności jest niski (0.01), bo przy linii losu sieć rzadko jest czegoś pewna.
+    """
     r = model.predict(image, imgsz=size, conf=0.01, device="cpu", verbose=False)[0]
     lines = {}
-    for i in r.boxes.conf.argsort().tolist():  # from the least confident, so the best one stays
+    for i in r.boxes.conf.argsort().tolist():  # od najmniej pewnych, więc na końcu zostaje najlepsze
         lines[LINES[int(r.boxes.cls[i])]] = r.keypoints.xy[i].cpu().numpy()
     return lines
 
 
 def draw(image, lines, truth=None):
-    """Colored lines are predictions, white dots are the ground truth."""
+    """Rysuje linie na zdjęciu. Kolorowe to wynik sieci, białe kropki to wzór."""
     image = image.copy()
     d = ImageDraw.Draw(image)
     w = max(3, max(image.size) // 200)

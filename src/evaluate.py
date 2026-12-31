@@ -1,15 +1,15 @@
-"""Evaluates all models in the same way, saves a table and charts in results/comparison.
+"""Ocenia wszystkie modele tak samo. Tabela i wykresy trafiają do results/comparison.
 
-    python src/evaluate.py             # evaluation (a few minutes) and charts
-    python src/evaluate.py --charts    # only charts from the saved table
+    python src/evaluate.py             # ocena (kilka minut) i wykresy
+    python src/evaluate.py --charts    # same wykresy z zapisanej tabeli
 
-Metrics (in %):
-    hit        line found with a mean error below 5% of the size of the line layout
-    f1         agreement of drawn lines without asking which line is which (2% tolerance),
-               so the method without a network can be compared too
-    features   how many fortune features are the same as those read from the ground truth
-               (YOLO only, because U-Net does not say where a line starts)
-The best model is chosen on valid and its result is reported on test.
+Co liczymy (w procentach):
+    hit        czy linia jest na swoim miejscu, czyli średni błąd jest mniejszy niż 5%
+    f1         czy narysowane linie zgadzają się ze wzorem (tolerancja 2%), bez pytania,
+               która jest która, dzięki czemu można ocenić też metodę bez sieci
+    features   ile cech do wróżby wyszło tak samo jak ze wzoru
+               (tylko YOLO, bo U-Net nie mówi, gdzie linia się zaczyna)
+Modele porównujemy na walidacji, a końcowy wynik podajemy na teście.
 """
 import csv
 import random
@@ -33,7 +33,7 @@ FEATURES = [("heart", "start"), ("heart", "length"), ("heart", "position"), ("he
 
 
 def load_detector(name):
-    """Returns a function: image -> {line: points}."""
+    """Wczytuje model i zwraca funkcję, która na zdjęciu znajduje linie."""
     weights = RESULTS / name / "weights" / "best.pt"
     if name == "unet":
         from unet import load_model, unet_lines
@@ -45,29 +45,32 @@ def load_detector(name):
 
 
 def nearest(a, b):
-    """For each point of a the distance to the nearest point of b, and the other way round."""
+    """Dla każdego punktu z a odległość do najbliższego punktu z b, i na odwrót."""
     d = np.linalg.norm(a[:, None] - b[None], axis=2)
     return d.min(1), d.min(0)
 
 
 def evaluate(name, split):
-    """Returns the model's metrics; for networks it also saves example photos."""
+    """Liczy wyniki jednego modelu. Dla sieci zapisuje też przykładowe zdjęcia."""
     detect = None if name == "classic" else load_detector(name)
     f1, errors, length_errors, same, photos = [], [], [], [], []
     for path in sorted((DATA / split / "images").iterdir()):
         bgr = cv2.imread(str(path))
         truth = read_label(DATA / split / "labels" / f"{path.stem}.txt", bgr.shape[1], bgr.shape[0])
+        # wielkość układu linii na zdjęciu, względem niej mierzymy błędy
         size = np.linalg.norm(np.ptp(np.concatenate(list(truth.values())), axis=0))
         lines = detect(bgr) if detect else {}
         points = [resample(p) for p in lines.values()] if detect else [find_creases(bgr)]
         if sum(map(len, points)):
             d1, d2 = nearest(np.concatenate(points), np.concatenate([resample(p) for p in truth.values()]))
+            # precision: ile z tego, co narysował model, jest dobre; recall: ile wzoru znalazł
             precision, recall = (d1 < 0.02 * size).mean(), (d2 < 0.02 * size).mean()
             f1.append(2 * precision * recall / max(precision + recall, 1e-9))
         else:
             f1.append(0)
         if not detect:
             continue
+        # średnia odległość od wzoru, a gdy linii nie ma, to błąd jest nieskończony
         error = [np.mean([d.mean() for d in nearest(resample(truth[n]), resample(lines[n]))]) / size
                  if n in lines else np.inf for n in LINES]
         errors.append(error)
@@ -95,6 +98,7 @@ def evaluate(name, split):
 
 
 def save_board(photos, path, side=420):
+    """Skleja 8 zdjęć w jeden obrazek."""
     board = Image.new("RGB", (4 * side, 2 * side))
     for i, (_, photo, lines, truth) in enumerate(photos):
         tile = ImageOps.pad(draw(Image.open(photo), lines, truth), (side, side))
@@ -103,7 +107,7 @@ def save_board(photos, path, side=420):
 
 
 def bar_chart(filename, title, table, columns):
-    """Horizontal bars, one panel per column {panel title: table column}."""
+    """Wykres słupkowy, osobna część dla każdej kolumny z tabeli."""
     fig, axes = plt.subplots(1, len(columns), figsize=(5 + 2.2 * len(columns), 4), sharey=True, squeeze=False)
     for ax, (panel, column) in zip(axes[0], columns.items()):
         rows = [r for r in table if r["split"] == "test" and r[column]]
@@ -119,7 +123,7 @@ def bar_chart(filename, title, table, columns):
 
 
 def learning_curves(filename, title, series):
-    """YOLO training progress: {label: experiment name}."""
+    """Pokazuje, jak YOLO uczyło się z epoki na epokę."""
     fig, ax = plt.subplots(figsize=(7, 4))
     for (label, name), color in zip(series.items(), ["#257de0", "#f47230", "#00b894"]):
         with open(RESULTS / name / "results.csv") as f:
@@ -134,7 +138,7 @@ def learning_curves(filename, title, series):
 
 
 def make_charts(table):
-    """Chart texts are in Polish, because the report is in Polish."""
+    """Rysuje wszystkie wykresy do raportu."""
     bar_chart("hit.png", "Odsetek poprawnie wykrytych linii, zbiór testowy (%)", table,
               {"serce": "hit_heart", "głowa": "hit_head", "życie": "hit_life", "los": "hit_fate", "razem": "hit"})
     bar_chart("f1_and_features.png", "Miara F1 i zgodność cech, zbiór testowy (%)", table,

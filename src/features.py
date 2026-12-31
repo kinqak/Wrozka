@@ -1,13 +1,13 @@
-"""Turns palm lines (10 points each) into features from the fortune database.
+"""Zamienia linie dłoni na cechy, np. "linia życia krótka", z których powstaje wróżba.
 
-Points are converted to the palm's own coordinate system, so photo rotation, distance
-from the camera and left/right hand do not matter:
-    origin = start of the life line (between the thumb and the index finger),
-    x axis = towards the end of the heart line (edge below the little finger), where x = 1,
-    y axis = towards the fingers (the wrist has negative y).
+Najpierw przeliczamy punkty na układ samej dłoni. Dzięki temu nieważne, czy zdjęcie jest
+obrócone, zrobione z daleka i czy to lewa, czy prawa ręka:
+    punkt zero = początek linii życia (między kciukiem a palcem wskazującym),
+    oś x = w stronę końca linii serca (brzeg dłoni pod małym palcem), tam x = 1,
+    oś y = w stronę palców (nadgarstek ma y ujemne).
 
-The thresholds are our choice: the book uses words ("short", "widely separated"),
-and we picked the numbers from the distribution of measurements in the training set.
+Progi dobraliśmy sami. Książka mówi tylko "krótka" albo "szeroko oddzielona", więc liczby
+wzięliśmy z tego, jak długie i jak ułożone są linie na zdjęciach treningowych.
 """
 import numpy as np
 
@@ -17,31 +17,33 @@ REQUIRED = ("head", "heart", "life")
 
 
 def distance(point, line):
+    """Odległość punktu od najbliższego miejsca na linii."""
     return np.linalg.norm(resample(line) - point, axis=1).min()
 
 
 def to_palm_system(lines):
+    """Przelicza punkty z pikseli na układ dłoni opisany na górze pliku."""
     origin, edge, bottom = lines["life"][0], lines["heart"][-1], lines["life"][-1]
     width = np.linalg.norm(edge - origin)
     x = (edge - origin) / width
     y = np.array([-x[1], x[0]])
-    if (bottom - origin) @ y > 0:
+    if (bottom - origin) @ y > 0:  # oś y ma patrzeć w stronę palców, a nie nadgarstka
         y = -y
     return {n: np.c_[(p - origin) @ x, (p - origin) @ y] / width for n, p in lines.items()}
 
 
 def pick(value, thresholds, names):
-    """Thresholds are increasing; there is one more name than thresholds."""
+    """Zamienia liczbę na nazwę, np. poniżej pierwszego progu bierze pierwszą nazwę."""
     return names[int(np.searchsorted(thresholds, value, side="right"))]
 
 
 def palm_features(lines):
-    """lines: {fate/head/heart/life: array (n, 2)} -> (features, relative life length 0-1)."""
+    """Z linii robi cechy. Zwraca też długość linii życia w skali od 0 do 1."""
     palm = to_palm_system(lines)
     head, heart, life = palm["head"], palm["heart"], palm["life"]
     f = {"heart": {}, "head": {}, "life": {}, "fate": {}}
 
-    # heart: starts below the index finger (Mount of Jupiter) or the middle finger (Saturn)
+    # serce: sprawdzamy, czy zaczyna się pod palcem wskazującym (Jowisz), czy środkowym (Saturn)
     if distance(heart[0], head) < 0.12:
         f["heart"]["start"] = "drooping"
     else:
@@ -51,7 +53,7 @@ def palm_features(lines):
     if min(distance(p, head) for p in resample(heart, 30)) < 0.10:
         f["heart"]["position"] = "low"
 
-    # head
+    # głowa: czy początek łączy się z linią życia i jak mocno linia opada
     gap = distance(head[0], life)
     if gap > 0.02 and head[0][1] < -0.02:
         f["head"]["start"] = "inside_life_line"
@@ -62,17 +64,17 @@ def palm_features(lines):
     angle = np.degrees(np.arctan2(-dy, dx))
     f["head"]["slope"] = pick(angle, [17, 23.5], ["straight", "gently_sloping", "steeply_sloping"])
 
-    # life
+    # życie: długość, łuk i to, jak wysoko się zaczyna
     life_length = float(np.clip((length(life) - 0.64) / (1.12 - 0.64), 0, 1))
     f["life"]["length"] = pick(life_length, [1 / 3, 2 / 3], ["short", "medium", "long"])
     d = life - life[0]
     chord = d[-1] / max(np.linalg.norm(d[-1]), 1e-9)
-    arc = np.abs(d[:, 0] * chord[1] - d[:, 1] * chord[0]).max()  # farthest point from the chord
+    arc = np.abs(d[:, 0] * chord[1] - d[:, 1] * chord[0]).max()  # jak daleko linia odchodzi od prostej
     f["life"]["shape"] = pick(arc, [0.10, 0.16], ["flat", None, "wide_arc"])
-    # the closer it is to the start of the heart line, the higher the life line starts
+    # im bliżej początku linii serca, tym wyżej zaczyna się linia życia
     f["life"]["start"] = pick(heart[0][1], [0.14, 0.30], ["high", None, "low"])
 
-    # fate: in the data it goes from the top, but the book reads it from the wrist
+    # los: w danych biegnie od góry, a książka czyta go od nadgarstka, więc odwracamy
     if "fate" not in palm:
         f["fate"]["presence"] = "absent"
     else:

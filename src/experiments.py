@@ -1,16 +1,16 @@
-"""Runs all trainings one by one and compares the models at the end.
+"""Uruchamia po kolei wszystkie treningi, a na końcu porównuje modele.
 
     python src/experiments.py
 
-You can stop it (Ctrl+C) and run it again: finished trainings are skipped.
-Each YOLO experiment changes one thing compared to yolo_30.
+Można przerwać (Ctrl+C) i włączyć jeszcze raz, gotowe treningi są pomijane.
+Każdy eksperyment z YOLO zmienia jedną rzecz względem yolo_30.
 """
 import subprocess
 import sys
 
 from common import RESULTS, ROOT
 
-# name: (label shown in the report, script, extra arguments)
+# nazwa: (podpis w raporcie, plik z treningiem, dodatkowe ustawienia)
 EXPERIMENTS = {
     "yolo_60": ("YOLOv8-pose, 60 epok", "train_yolo.py", ["--epochs", "60"]),
     "yolo_30": ("YOLOv8-pose, 30 epok (bazowy)", "train_yolo.py", []),
@@ -31,10 +31,10 @@ def main():
             continue
         print("\n=====", name, "=====", flush=True)
         if script == "train_yolo.py" and (RESULTS / name / "weights" / "last.pt").exists():
-            extra = ["--resume"]
+            extra = ["--resume"]  # trening był przerwany, więc go kończymy
         subprocess.run([sys.executable, ROOT / "src" / script, "--name", name, "--epochs", "30", *extra],
                        check=True)
-        done.touch()
+        done.touch()  # pusty plik, znak że ten trening jest skończony
     subprocess.run([sys.executable, ROOT / "src" / "evaluate.py"], check=True)
 
 

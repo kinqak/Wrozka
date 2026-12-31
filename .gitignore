@@ -1,10 +1,10 @@
-# too big or generated
+# za duże albo tworzone przez program
 .venv/
 __pycache__/
 data/
 .DS_Store
 
-# private photos of hands (every photo in the main folder)
+# prywatne zdjęcia dłoni (wszystkie zdjęcia z głównego folderu)
 /*.jpg
 /*.jpeg
 /*.png
@@ -13,7 +13,7 @@ data/
 /*.JPG
 results/fortunes/
 
-# from the trainings we keep only the best models and the results
+# z treningów zostawiamy tylko najlepsze modele i wyniki
 results/proba/
 results/*/*
 !results/*/weights/
