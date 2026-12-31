@@ -12,14 +12,14 @@ from common import RESULTS, ROOT
 
 # name: (label shown in the report, script, extra arguments)
 EXPERIMENTS = {
-    "yolo_60": ("YOLO, 60 epok", "train_yolo.py", ["--epochs", "60"]),
-    "yolo_30": ("YOLO, 30 epok (odniesienie)", "train_yolo.py", []),
-    "unet": ("U-Net od zera", "unet.py", []),
-    "yolo_scratch": ("YOLO bez wag startowych", "train_yolo.py", ["--weights", "none"]),
-    "yolo_320": ("YOLO, zdjęcia 320", "train_yolo.py", ["--size", "320"]),
-    "yolo_lr_high": ("YOLO, krok uczenia 0,01", "train_yolo.py", ["--lr", "0.01"]),
-    "yolo_lr_low": ("YOLO, krok uczenia 0,0001", "train_yolo.py", ["--lr", "0.0001"]),
-    "yolo_no_rotation": ("YOLO bez obracania", "train_yolo.py", ["--rotation", "0"]),
+    "yolo_60": ("YOLOv8-pose, 60 epok", "train_yolo.py", ["--epochs", "60"]),
+    "yolo_30": ("YOLOv8-pose, 30 epok (bazowy)", "train_yolo.py", []),
+    "unet": ("U-Net", "unet.py", []),
+    "yolo_scratch": ("YOLOv8-pose, bez transferu wiedzy", "train_yolo.py", ["--weights", "none"]),
+    "yolo_320": ("YOLOv8-pose, obraz 320×320", "train_yolo.py", ["--size", "320"]),
+    "yolo_lr_high": ("YOLOv8-pose, wsp. uczenia 0,01", "train_yolo.py", ["--lr", "0.01"]),
+    "yolo_lr_low": ("YOLOv8-pose, wsp. uczenia 0,0001", "train_yolo.py", ["--lr", "0.0001"]),
+    "yolo_no_rotation": ("YOLOv8-pose, bez obrotu", "train_yolo.py", ["--rotation", "0"]),
 }
 
 

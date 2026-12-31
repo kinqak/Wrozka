@@ -26,7 +26,7 @@ from experiments import EXPERIMENTS
 from features import REQUIRED, palm_features
 
 OUT = RESULTS / "comparison"
-LABELS = {"classic": "Bez sieci"} | {n: e[0] for n, e in EXPERIMENTS.items()}
+LABELS = {"classic": "Metoda klasyczna"} | {n: e[0] for n, e in EXPERIMENTS.items()}
 FEATURES = [("heart", "start"), ("heart", "length"), ("heart", "position"), ("head", "start"),
             ("head", "slope"), ("life", "length"), ("life", "shape"), ("life", "start"),
             ("fate", "start"), ("fate", "end")]
@@ -135,16 +135,16 @@ def learning_curves(filename, title, series):
 
 def make_charts(table):
     """Chart texts are in Polish, because the report is in Polish."""
-    bar_chart("hit.png", "Dobrze zaznaczone linie, zbiór testowy (%)", table,
+    bar_chart("hit.png", "Odsetek poprawnie wykrytych linii, zbiór testowy (%)", table,
               {"serce": "hit_heart", "głowa": "hit_head", "życie": "hit_life", "los": "hit_fate", "razem": "hit"})
-    bar_chart("f1_and_features.png", "Dokładność linii i cech do wróżby, zbiór testowy (%)", table,
-              {"F1 linii": "f1", "zgodne cechy": "features"})
-    learning_curves("curves_lr.png", "Wpływ kroku uczenia",
+    bar_chart("f1_and_features.png", "Miara F1 i zgodność cech, zbiór testowy (%)", table,
+              {"F1": "f1", "zgodność cech": "features"})
+    learning_curves("curves_lr.png", "Wpływ współczynnika uczenia",
                     {"0,001": "yolo_30", "0,01": "yolo_lr_high", "0,0001": "yolo_lr_low"})
-    learning_curves("curves_start.png", "Wpływ wag startowych i wielkości zdjęć",
-                    {"odniesienie": "yolo_30", "bez wag startowych": "yolo_scratch", "zdjęcia 320": "yolo_320"})
-    learning_curves("curves_rotation.png", "Wpływ losowego obracania",
-                    {"obrót do 20 stopni": "yolo_30", "bez obracania": "yolo_no_rotation"})
+    learning_curves("curves_start.png", "Wpływ wag początkowych i rozdzielczości",
+                    {"model bazowy": "yolo_30", "bez transferu wiedzy": "yolo_scratch", "obraz 320×320": "yolo_320"})
+    learning_curves("curves_rotation.png", "Wpływ augmentacji obrotem",
+                    {"obrót ±20°": "yolo_30", "bez obrotu": "yolo_no_rotation"})
 
 
 def main():
