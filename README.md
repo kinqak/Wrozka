@@ -28,11 +28,22 @@ Definicje miar, pozostałe eksperymenty i analizę błędów zawiera raport.
 
 ## Uruchomienie
 
-Wymagany jest Python 3.11. Polecenia dla systemów macOS i Linux:
+Wymagany jest Python 3.11.
+
+**macOS i Linux**
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+**Windows** (wiersz poleceń `cmd`)
+
+```bat
+py -3.11 -m venv .venv
+.venv\Scripts\activate.bat
 pip install -r requirements.txt
 python -m streamlit run app.py
 ```
