@@ -1,49 +1,87 @@
-# Wróżka: rozpoznawanie linii dłoni sieciami neuronowymi
+# Wróżka: automatyczna detekcja głównych linii dłoni
 
-Projekt na przedmiot „Sieci neuronowe i uczenie głębokie”. Sieć znajduje na zdjęciu dłoni
-4 linie (serca, głowy, życia i losu), program zamienia je na cechy, a z cech układa wróżbę.
-To zabawa: chiromancja nie jest nauką.
+Projekt zrealizowany w ramach przedmiotu „Sieci neuronowe i uczenie głębokie”.
 
-**Raport: [raport.ipynb](raport.ipynb)**
+System wyznacza na zdjęciu dłoni przebieg czterech głównych linii (serca, głowy, życia i losu),
+odczytuje ich cechy geometryczne i na tej podstawie generuje wróżbę zgodną z zasadami chiromancji.
+Część dotycząca wróżenia ma charakter wyłącznie rozrywkowy.
+
+- **Aplikacja:** [Wróżka w przeglądarce](https://wrozka-lzn5jwypeu6qhsxxfz9um2.streamlit.app)
+- **Raport:** [raport.ipynb](raport.ipynb)
+
+![Linie wyznaczone przez sieć U-Net na zdjęciach testowych](results/comparison/examples_unet.jpg)
+
+*Predykcje sieci U-Net na zdjęciach testowych. Białe punkty oznaczają linie referencyjne.*
+
+## Wyniki
+
+Porównano detekcję punktów kluczowych (YOLOv8-pose), segmentację (własna implementacja sieci U-Net)
+oraz klasyczną metodę przetwarzania obrazu. Zbiór testowy liczy 429 zdjęć.
+
+| Model | F1 | Linie wykryte poprawnie |
+|---|---|---|
+| U-Net | **90,4%** | 96,5% |
+| YOLOv8-pose, 60 epok (użyty w aplikacji) | 86,4% | 96,0% |
+| Metoda klasyczna | 49,3% | – |
+
+Definicje miar, pozostałe eksperymenty i analizę błędów zawiera raport.
 
 ## Uruchomienie
 
-Potrzebny jest Python 3.11.
+Wymagany jest Python 3.11. Polecenia dla systemów macOS i Linux:
 
 ```bash
-python -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Wersja w terminalu: `python main.py zdjecie.jpg --age 24 --day 5`
+Wersja działająca w terminalu (wiek i dzień urodzenia są opcjonalne):
 
-## Pliki
+```bash
+python main.py zdjecie.jpg --age 24 --day 5
+```
 
-| Plik | Co robi |
+Obsługiwane formaty zdjęć: JPG, PNG i HEIC.
+
+## Struktura projektu
+
+| Plik | Opis |
 |---|---|
-| `app.py`, `main.py` | wróżka na stronie i w terminalu |
-| `src/prepare_data.py` | poprawia etykiety i dzieli zdjęcia na zbiory |
-| `src/train_yolo.py`, `src/unet.py` | trening sieci YOLO i U-Net |
-| `src/classic.py` | metoda bez sieci, do porównania |
-| `src/experiments.py`, `src/evaluate.py` | eksperymenty, tabela wyników i wykresy |
-| `src/features.py` | zamienia linie na cechy |
-| `fortunes/` | baza wróżb i układanie tekstu |
+| `app.py`, `main.py` | aplikacja internetowa i wersja terminalowa |
+| `src/prepare_data.py` | korekta adnotacji i podział danych |
+| `src/train_yolo.py`, `src/unet.py` | trening modeli YOLOv8-pose i U-Net |
+| `src/classic.py` | klasyczna metoda przetwarzania obrazu |
+| `src/experiments.py`, `src/evaluate.py` | eksperymenty, ocena modeli i wykresy |
+| `src/features.py` | ekstrakcja cech linii |
+| `src/common.py` | funkcje wspólne |
+| `fortunes/` | baza opisów i generowanie wróżby |
+| `results/` | wytrenowane modele i wyniki |
 
-## Trening od początku
+## Odtworzenie treningu
 
-Zdjęć nie ma w repozytorium. Trzeba pobrać do folderu `data`:
+Dane nie są częścią repozytorium ze względu na rozmiar. W folderze `data` należy umieścić:
 
-- zbiór „Palm lines recognition” w formacie YOLOv8 (rozpakowany do `data/Palm lines recognition`),
+- zbiór *Palm lines recognition* w formacie YOLOv8, rozpakowany do `data/Palm lines recognition`,
 - plik `HandInfo.csv` ze zbioru 11k Hands.
 
-Potem uruchomić `python src/prepare_data.py`, usunąć pliki `done.txt` i foldery `weights` z `results`
-i uruchomić `python src/experiments.py`.
+Następnie należy przygotować dane:
+
+```bash
+python src/prepare_data.py
+```
+
+Zakończone treningi są pomijane, dlatego przed ponownym uczeniem trzeba usunąć z podfolderów `results`
+pliki `done.txt` i foldery `weights`. Wszystkie eksperymenty uruchamia polecenie:
+
+```bash
+python src/experiments.py
+```
 
 ## Źródła
 
 - Zdjęcia: [Palm lines recognition](https://universe.roboflow.com/dstu-dfliv/palm-lines-recognition), DSTU, licencja CC BY 4.0
-- Podział na osoby: [11k Hands](https://sites.google.com/view/11khands), M. Afifi
-- Znaczenia linii: Cheiro, [Palmistry for All](https://www.gutenberg.org/ebooks/20480), 1916
-- Sieć YOLOv8: [Ultralytics](https://github.com/ultralytics/ultralytics), licencja AGPL-3.0
+- Identyfikatory osób: [11k Hands](https://sites.google.com/view/11khands), M. Afifi
+- Znaczenia linii: Cheiro, [*Palmistry for All*](https://www.gutenberg.org/ebooks/20480), 1916
+- Model YOLOv8: [Ultralytics](https://github.com/ultralytics/ultralytics), licencja AGPL-3.0
