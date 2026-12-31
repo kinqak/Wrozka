@@ -31,7 +31,7 @@ def tell_fortune(features, life_length, age=0, day=None):
     sentences = [random.choice(BASE["greetings"])]
     year = get_turning_year(day, age) if day else None
     if year and year < death_age:
-        sentences.append(f"Ważny będzie dla Ciebie wiek: {year}. Los odwróci wtedy kartę i czeka Cię wielka zmiana.")
+        sentences.append(f"Ważny wiek: {year}. Czeka Cię wtedy wielka zmiana, a los nie zapyta, czy Ci pasuje.")
     entries = [ENTRIES[line, k, v] for line in features for k, v in features[line].items()]
     for entry in sorted(entries, key=lambda e: e.get("death", False)):  # śmierć na końcu
         sentences.append(random.choice(entry["fortunes"]).format(death_age=death_age))
